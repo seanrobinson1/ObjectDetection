@@ -54,7 +54,9 @@ it does not provide a frame.
 The live window has a model dropdown beside the video. Select **YOLO11n** or
 **YOLOv8n** to switch between those pretrained model versions. The selected
 weights are downloaded on first use. Video detection and model loading run in
-the background so the window remains responsive while switching models.
+the background so the window remains responsive while switching models. The
+left panel also shows the latest inference latency and a rolling 30-frame
+average.
 
 You can also run the package as a Python module:
 
