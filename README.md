@@ -51,14 +51,14 @@ webcam-yolo --camera-index 1
 The app waits briefly for the selected camera to start and reports an error if
 it does not provide a frame.
 
-You can also run the script directly:
+You can also run the package as a Python module:
 
 ```bash
-python webcam_yolo.py
+python -m webcam_yolo
 ```
 
-The direct script accepts the same option, for example
-`python webcam_yolo.py --camera-index 1`.
+The module accepts the same option, for example
+`python -m webcam_yolo --camera-index 1`.
 
 Press **q** in the video window to quit. If the camera cannot be opened, allow
 camera access in **System Settings → Privacy & Security → Camera** for the app

@@ -17,5 +17,5 @@ dependencies = [
 [project.scripts]
 webcam-yolo = "webcam_yolo:main"
 
-[tool.setuptools]
-py-modules = ["webcam_yolo"]
+[tool.setuptools.packages.find]
+where = ["src"]
