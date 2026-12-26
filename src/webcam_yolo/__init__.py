@@ -8,7 +8,7 @@ import cv2
 from AVFoundation import AVMediaTypeVideo, AVCaptureDevice
 from ultralytics import YOLO
 
-from .utils import choose_camera
+from .utils import choose_camera, show_live_detection
 
 
 def parse_args() -> argparse.Namespace:
@@ -65,25 +65,11 @@ def main() -> int:
             return 1
 
         model = YOLO("yolo11n.pt")
-        while True:
-            success, frame = camera.read()
-            if not success:
-                print(
-                    f"Lost the camera feed from "
-                    f"'{devices[camera_index].localizedName()}'.",
-                    file=sys.stderr,
-                )
-                return 1
-
-            results = model.predict(frame, conf=0.25, verbose=False)
-            display_frame = results[0].plot()
-            cv2.imshow("YOLO Webcam Detection - press q to quit", display_frame)
-
-            if cv2.waitKey(1) & 0xFF == ord("q"):
-                break
+        return show_live_detection(
+            camera, model, devices[camera_index].localizedName()
+        )
     finally:
         camera.release()
-        cv2.destroyAllWindows()
 
     return 0
 

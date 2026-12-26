@@ -51,6 +51,11 @@ webcam-yolo --camera-index 1
 The app waits briefly for the selected camera to start and reports an error if
 it does not provide a frame.
 
+The live window has a model dropdown beside the video. Select **YOLO11n** or
+**YOLOv8n** to switch between those pretrained model versions. The selected
+weights are downloaded on first use. Video detection and model loading run in
+the background so the window remains responsive while switching models.
+
 You can also run the package as a Python module:
 
 ```bash
@@ -60,12 +65,12 @@ python -m webcam_yolo
 The module accepts the same option, for example
 `python -m webcam_yolo --camera-index 1`.
 
-Press **q** in the video window to quit. If the camera cannot be opened, allow
+Close the live window to stop detection. If the camera cannot be opened, allow
 camera access in **System Settings → Privacy & Security → Camera** for the app
 running Python, then try again.
 
 ## Notes
 
-- The script uses the lightweight pretrained `yolo11n.pt` model.
+- The app starts with the lightweight pretrained `yolo11n.pt` model.
 - The window displays the detector's default confidence threshold of 0.25.
 - The `.venv/` directory and downloaded model weights should not be committed.

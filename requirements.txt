@@ -1,3 +1,4 @@
 ultralytics>=8.3,<9
 opencv-python>=4.8
 pyobjc-framework-AVFoundation>=10
+pillow>=10
